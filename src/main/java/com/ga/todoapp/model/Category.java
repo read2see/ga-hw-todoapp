@@ -31,4 +31,9 @@ public class Category {
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "category", orphanRemoval = true)
     @JsonIgnore
     private List<Item> items;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @JsonIgnore
+    private User user;
 }
